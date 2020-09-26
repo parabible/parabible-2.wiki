@@ -68,6 +68,18 @@ For an unset id, see /word above...
 ### `/verse/:reference_string?version=v1,v2,v3`
 
 
+## Query
+
+### `/query`
+
+For an unset id, see /word above...
+
+### `/query/new`
+
+
+
+### `/query/:id`
+
 
 
 # \* Expansion Symbols

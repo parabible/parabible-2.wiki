@@ -21,7 +21,7 @@ Obviously, apart from `Read`, the usual CRUD operations don't make sense with mo
 
 If there is no id set, the API will return an error (TODO: really?):
 
-```
+```json
 {
     "error": "001",
     "message": "Resource id not set. Expected `/word/:id`"
@@ -74,7 +74,7 @@ Assuming `versions` is set, however (`versions=sblgnt,net`):
 ```json
 {
     "text_id": 104582,
-    "versions": ["sblgnt", "net"]
+    "versions": ["sblgnt", "net"],
     "result": [{
         "version": "sblgnt",
         "verse_id": 39002001,

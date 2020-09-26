@@ -52,7 +52,7 @@ This query will return word data in an array of key/value pairs:
 
 ### `/text`
 
-For an unset id, see /word above...
+For an unset id, see `/word` above...
 
 ### `/text/:id?versions=v1,v2,v3`
 
@@ -78,23 +78,31 @@ Assuming `versions` is set, however (`versions=sblgnt,net`):
     "result": [{
         "version": "sblgnt",
         "verse_id": 39002001,
-        "text": "<word id=123>word</word> <word id=124>and</word> <word id=125>word</word>"
+        "text": "<word id=123>Greek</word> <word id=124>words</word> <word id=125>everywhere</word>."
+    }, {
+        "version": "net",
+        "verse_id": 39002001,
+        "text": "The NET is just a bunch of strings with <i>occassional</i> formatting."
     }],
     "previous_id": 104581,
     "next_id": 104583
 }
 ```
 
-
-
-
 ## Verses
 
-### `/verse1`
+### `/verse`
 
-For an unset id, see /word above...
+For an unset id, see `/word` above...
 
 ### `/verse/:reference_string?versions=v1,v2,v3`
+
+Instead of requesting a parallel text node, a verse can be requested by using a reference string. Reference strings will be best-guess parsed (like "1 Joh 3", "ezek 20", "ex23.12", etc.).
+
+ - If the verse number/range is omitted, the default is the whole chapter.
+ - If the chapter number is omitted, the default is 1.
+
+Note that because verse references can differ depending on the version, it's important to include the `versions` variable. The first version listed will be treated as the primary text (even if, for example, the versification is non-standard). If a verse is not present in the primary version, it will be omitted from the result set (e.g., if a full chapter is requested). If the `versions` variable is omitted, TODO?
 
 
 ## Queries
@@ -118,6 +126,10 @@ Expansion symbols may be numbered footnotes or they may be other symbols (asteri
 ```html
 <symbol id=4029482 type="note" word_ids[]="123,124,125">*</symbol>
 ```
+
+TODO: Think about the properties here. I like `type` because it could indicate how to handle it in the client (note|popup) but it might be unnecessary. I like `word_ids` because it allows me to associate a text-critical note with a series of actual words in the text (but maybe it should be something else that is more dom-id related so that I'm not dependent on these having word ids [like in the NET]). `id` is necessary so that we can look up the content on the backend. I like html-ifying it so that we can optionally hide them. But we need another endpoint to look up the content for these... `/note/:id`?
+
+TODO: "Expansion Symbol" is a dumb name. It could be a footnote in the ESV. It could be a text-critical symbol in the SBLGNT. It could be an extensive note from the NET. (expansion|information|extra-content|more)-(symbol|indicator|marker)...
 
 ---
 # END

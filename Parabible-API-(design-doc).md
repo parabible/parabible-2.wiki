@@ -19,7 +19,7 @@ Obviously, apart from `Read`, the usual CRUD operations don't make sense with mo
 
 ### `/word`
 
-I'm not sure what this should return. Probably something like this:
+If there is no id set, the API will return an error (TODO: really?):
 
 ```
 {
@@ -54,7 +54,36 @@ This query will return word data in an array of key/value pairs:
 
 For an unset id, see /word above...
 
-### `/text/:id`
+### `/text/:id?versions=v1,v2,v3`
+
+The `id` of a text node is a reference to a parallel node. That is, the primary key is an `id`-`version` composite and to request multiple versions of the same verse an id and each `version` requested is required. Parallel data is limited in some respects which sometimes makes verse to verse equivalencies suboptimal. But it's also good enough that we're using it for the foreseeable future (until I have even more time to do some awesome analysis and generate better parallelisation) so: **a text node always contains a single full verse**. As above, then, it should be treated as sanitized HTML (even text without word IDs can have italics etc.).
+
+Note: IDs are not necessarily ordered and so to request the next verse, you cannot simply increment them. That is why the next and previous IDs are supplied.
+
+If there is no `version` set, the API will return an error (TODO: really? this seems like something that could have a sensible default):
+
+```json
+{
+    "error": "002",
+    "message": "Text versions not set for {id}. Expected `/text/:id?versions=v1,v2,v3`"
+}
+```
+
+Assuming `versions` is set, however (`versions=sblgnt,net`):
+
+```json
+{
+    "text_id": 104582,
+    "versions": ["sblgnt", "net"]
+    "result": [{
+        "version": "sblgnt",
+        "verse_id": 39002001,
+        "text": "<word id=123>word</word> <word id=124>and</word> <word id=125>word</word>"
+    }],
+    "previous_id": 104581,
+    "next_id": 104583
+}
+```
 
 
 
@@ -65,7 +94,7 @@ For an unset id, see /word above...
 
 For an unset id, see /word above...
 
-### `/verse/:reference_string?version=v1,v2,v3`
+### `/verse/:reference_string?versions=v1,v2,v3`
 
 
 ## Queries

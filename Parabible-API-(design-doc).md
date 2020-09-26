@@ -48,7 +48,7 @@ This query will return word data in an array of key/value pairs:
 }
 ```
 
-## Text
+## Texts
 
 ### `/text`
 
@@ -59,7 +59,7 @@ For an unset id, see /word above...
 
 
 
-## Verse
+## Verses
 
 ### `/verse1`
 
@@ -68,7 +68,7 @@ For an unset id, see /word above...
 ### `/verse/:reference_string?version=v1,v2,v3`
 
 
-## Query
+## Queries
 
 ### `/query`
 

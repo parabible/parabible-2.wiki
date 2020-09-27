@@ -107,13 +107,26 @@ Note that because verse references can differ depending on the version, it's imp
 
 ## Queries
 
+Considering queries as resources is one of the most significant divergences from parabible-1. It's also not definite and probably the key element that I'm interested in thinking through in this draft.
+
+Here are the problems we're trying to solve:
+
+ - Queries are not well captured by RESTful urls: one would expect them to be GET requests but they require so much detail that the parameter would be `?q=json_garbage`. JSON garbage is bad.
+ - Queries are also not shareable as a result of the fact that we use POST to send them (we use POST to avoid the JSON garbage).
+
+The idea to RESTify the queries is to use CRUD operations to read and create them. They would be deleted after a fixed period (e.g. 24 hours) in order to avoid running the risk of being spammed. I would consider lengthening that for a small subscription fee (perhaps - this may have commercial/non-commercial implications which has significance given the data).
+
 ### `/query`
 
 For an unset id, see /word above...
 
 ### `/query/new`
 
+Creates a new query, expects a payload with the necessary parameters to run the query ... TODO:
 
+| incomplete | incomplete |
+| --- | --- |
+| | |
 
 ### `/query/:id`
 
@@ -129,7 +142,7 @@ Expansion symbols may be numbered footnotes or they may be other symbols (asteri
 
 TODO: Think about the properties here. I like `type` because it could indicate how to handle it in the client (note|popup) but it might be unnecessary. I like `word_ids` because it allows me to associate a text-critical note with a series of actual words in the text (but maybe it should be something else that is more dom-id related so that I'm not dependent on these having word ids [like in the NET]). `id` is necessary so that we can look up the content on the backend. I like html-ifying it so that we can optionally hide them. But we need another endpoint to look up the content for these... `/note/:id`?
 
-TODO: "Expansion Symbol" is a dumb name. It could be a footnote in the ESV. It could be a text-critical symbol in the SBLGNT. It could be an extensive note from the NET. (expansion|information|extra-content|more)-(symbol|indicator|marker)...
+TODO: "Expansion Symbol" is a dumb name. It could be a footnote in the ESV. It could be a text-critical symbol in the SBLGNT. It could be an extensive note from the NET. (expansion|information|extra-content|more|note)-(symbol|indicator|marker)...
 
 ---
 # END

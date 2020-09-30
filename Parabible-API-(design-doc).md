@@ -175,15 +175,40 @@ Creates a new query, expects a payload with the necessary parameters to run the 
 
 The return is the new query (result) which is also returned if you query by id.
 
-### `/query/:id`
+### `/query/:id?limit=500&offset=0`
 
-A query result in the form:
+Every query is assigned an ID (maybe **named queries** are worth considering). The results are in the form of an array of matching text nodes. These may be paginated with a default `limit` of 500 and `offset` of 0.
+
+A matching text node has the form: (TODO: come up with a better name than "matching text node" because this is ambiguous)
+
+```json
+{
+    "text_id": 104582,
+    "verse_ids": [39002001],
+    "word_ids": [3248597, 3248598, 3248599, 3248600]
+}
+```
+
+The query result has the form:
 
 ```json
 {
     "query_id": 1234,
-    "query": "__original query__"
-
+    "query": "__original query__",
+    "limit": 500,
+    "offset": 0,
+    "result_total": 1300,
+    "results": [{
+        "text_id": 104582,
+        "verse_ids": [39002001],
+        "word_ids": [3248597, 3248598, 3248599, 3248600]
+    }, {
+        "text_id": 104587,
+        "verse_ids": [39002003],
+        "word_ids": [8293749, 8293750, 8293751, 8293752, 8293753, 8293754]
+    }, {
+        "_comment": "Another 1298 times..."
+    }]
 }
 ```
 

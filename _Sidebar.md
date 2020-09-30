@@ -4,6 +4,6 @@
 
 # Repositories
 
-Server: <https://github.com/parabible/parabible-server>
+- [Server](https://github.com/parabible/parabible-server)
 
-Client: <https://github.com/parabible/parabible-client>
+- [Client](https://github.com/parabible/parabible-client)

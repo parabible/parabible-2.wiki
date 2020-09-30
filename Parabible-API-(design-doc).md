@@ -158,14 +158,13 @@ Creates a new query, expects a payload with the necessary parameters to run the 
     "search_terms": [{
         "inverted": false,
         "attributes": [
-            { "key": "lex_utf8", "value": "קדשׁ" },
-            { "key": "vt", "value": "hif" }
+            { "key": "lexeme", "value": "קדשׁ" },
+            { "key": "tense", "value": "impf" }
         ]
     }, {
         "inverted": false,
         "attributes": [
-            { "key": "lex_utf8", "value": "קדשׁ" },
-            { "key": "vt", "value": "hif" }
+            { "key": "lexeme", "value": "על" }
         ]
     }]
 }

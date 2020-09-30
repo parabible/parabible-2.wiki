@@ -58,7 +58,7 @@ For an unset id, see `/word` above...
 
 The `id` of a text node is a reference to a parallel node. That is, the primary key is an `id`-`version` composite and to request multiple versions of the same verse an id and each `version` requested is required. Parallel data is limited in some respects which sometimes makes verse to verse equivalencies suboptimal. But it's also good enough that we're using it for the foreseeable future (until I have even more time to do some awesome analysis and generate better parallelisation) so: **a text node always contains a single full verse**. As above, then, it should be treated as sanitized HTML (even text without word IDs can have italics etc.).
 
-Note: IDs are not necessarily ordered and so to request the next verse, you cannot simply increment them. That is why the next and previous IDs are supplied.
+Note: IDs are not necessarily ordered and so to request the next verse, you cannot simply increment them. That is why the next and previous IDs are supplied. These are ordered according to the first `version`'s versification.
 
 If there is no `version` set, the API will return an error (TODO: really? this seems like something that could have a sensible default):
 
@@ -88,6 +88,10 @@ Assuming `versions` is set, however (`versions=sblgnt,net`):
     "next_id": 104583
 }
 ```
+
+### `/texts/:ids?versions=v1,v2,v3`
+
+As above but this time, `ids` is a comma separated list of ids: `/texts/1,2,3?versions=bhs,net`. The return is an array of texts.
 
 ## Verses
 

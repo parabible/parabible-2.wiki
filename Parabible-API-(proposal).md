@@ -15,9 +15,9 @@ The idea is to follow RESTful principles so that the API is sensible and easy to
 
 Obviously, apart from `Read`, the usual CRUD operations don't make sense with most of these resources because they're static. So we'll move quickly over the first three and spend a bit more time on queries.
 
-## Words
+# Words
 
-### `/word`
+## `/word`
 
 If there is no id set, the API will return an error (TODO: really?):
 
@@ -28,7 +28,7 @@ If there is no id set, the API will return an error (TODO: really?):
 }
 ```
 
-### `/word/:id`
+## `/word/:id`
 
 This query will return word data in an array of key/value pairs:
 
@@ -48,13 +48,13 @@ This query will return word data in an array of key/value pairs:
 }
 ```
 
-## Texts
+# Texts
 
-### `/text`
+## `/text`
 
 For an unset id, see `/word` above...
 
-### `/text/:id?versions=v1,v2,v3`
+## `/text/:id?versions=v1,v2,v3`
 
 The `id` of a text node is a reference to a parallel node. That is, the primary key is an `id`-`version` composite and to request multiple versions of the same verse an id and each `version` requested is required. Parallel data is limited in some respects which sometimes makes verse to verse equivalencies suboptimal. But it's also good enough that we're using it for the foreseeable future (until I have even more time to do some awesome analysis and generate better parallelisation) so: **a text node always contains a single full verse**. As above, then, it should be treated as sanitized HTML (even text without word IDs can have italics etc.).
 
@@ -89,17 +89,17 @@ Assuming `versions` is set, however (`versions=sblgnt,net`):
 }
 ```
 
-### `/texts/:ids?versions=v1,v2,v3`
+## `/texts/:ids?versions=v1,v2,v3`
 
 As above but this time, `ids` is a comma separated list of ids: `/texts/1,2,3?versions=bhs,net`. The return is an array of texts.
 
-## Verses
+# Verses
 
-### `/verse`
+## `/verse`
 
 For an unset id, see `/word` above...
 
-### `/verse/:reference_string?versions=v1,v2,v3`
+## `/verse/:reference_string?versions=v1,v2,v3`
 
 Instead of requesting a parallel text node, a verse can be requested by using a reference string. Reference strings will be best-guess parsed (like "1 Joh 3", "ezek 20", "ex23.12", etc.).
 
@@ -109,7 +109,7 @@ Instead of requesting a parallel text node, a verse can be requested by using a 
 Note that because verse references can differ depending on the version, it's important to include the `versions` variable. The first version listed will be treated as the primary text (even if, for example, the versification is non-standard). If a verse is not present in the primary version, it will be omitted from the result set (e.g., if a full chapter is requested). If the `versions` variable is omitted, TODO?
 
 
-## Queries
+# Queries
 
 Considering queries as resources is one of the most significant divergences from parabible-1. It's also not definite and probably the key element that I'm interested in thinking through in this draft.
 
@@ -120,11 +120,11 @@ Here are the problems we're trying to solve:
 
 The idea to RESTify the queries is to use CRUD operations to read and create them. They would be deleted after a fixed period (e.g. 24 hours) in order to avoid running the risk of being spammed. I would consider lengthening that for a small subscription fee (perhaps - this may have commercial/non-commercial implications which has significance given licensing restrictions on the data so this would need to be investigated).
 
-### `/query`
+## `/query`
 
 For an unset id, see /word above...
 
-### `/query/new` (`POST`)
+## `/query/new` (`POST`)
 
 Creates a new query, expects a payload with the necessary parameters to run the query:
 
@@ -135,7 +135,7 @@ Creates a new query, expects a payload with the necessary parameters to run the 
 | filter | Array of verse ranges that are allowed in results. This can be in the form of books: `["Genesis", "Exodus"]`. Or chapter/verse reference ranges: `["Genesis 1:1-2:3", "Exodus 25-40", "Lev 19:2"]`. These references will be parsed first to create a filter that will be passed into the query. TODO: figure out how to handle weird versification edge cases... |
 | \<params\> | Additional parameters expected depending on `search_type`. |
 
-#### `search_type`
+### `search_type`
 
 | search_type | meaning |
 | --- | --- |
@@ -146,14 +146,14 @@ Creates a new query, expects a payload with the necessary parameters to run the 
 
 † search_types marked with a dagger are only ideas. The critical type of search that I want implemented is the collocation search.
 
-#### `search_term`
+### `search_term`
 
 | key | value |
 |---|---|
 | inverted | Boolean flag. If true, the presence of this term negates a match. |
 | attributes | Array of key/value pairs in the form `{ "key": "key1", "value", "value1" }, { "key": "key2", "value", "value2" }` |
 
-#### Sample Search
+### Sample Search
 
 ```json
 {
@@ -174,11 +174,11 @@ Creates a new query, expects a payload with the necessary parameters to run the 
 }
 ```
 
-#### Return Type
+### Return Type
 
 The return is the new query (result) which is also returned if you query by id.
 
-### `/query/:id?limit=500&offset=0`
+## `/query/:id?limit=500&offset=0`
 
 Every query is assigned an ID (maybe **named queries** are worth considering). The results are in the form of an array of matching text nodes. These may be paginated with a default `limit` of 500 and `offset` of 0.
 

@@ -1,6 +1,6 @@
 # Disclaimer
 
-This is a WIP draft, I am hoping that this will become meaningful as time goes on and I see the way things ought to be implemented.
+This is a WIP. There is no code that necessarily correlates to this functionality at this point nor is the data wrangled into a format that would support these queries (yet). The purpose of this design doc is (1) to help solidify objectives so that the data wrangling has more clear goals in mind and (2) to help guide the implementation of new server code.
 
 # Resources
 

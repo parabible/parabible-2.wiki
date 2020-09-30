@@ -178,15 +178,19 @@ The return is the new query (result) which is also returned if you query by id.
 
 Every query is assigned an ID (maybe **named queries** are worth considering). The results are in the form of an array of matching text nodes. These may be paginated with a default `limit` of 500 and `offset` of 0.
 
-A matching text node has the form: (TODO: come up with a better name than "matching text node" because this is ambiguous)
+A matching text node has the following form: (TODO: come up with a better name than "matching text node" because this is ambiguous)
 
 ```json
 {
-    "text_id": 104582,
-    "verse_ids": [39002001],
+    "text_ids": [104582],
+    "matching_words": [
+        [3248597, 3248598], [3248598, 3248599]
+    ],
     "word_ids": [3248597, 3248598, 3248599, 3248600]
 }
 ```
+
+Note that `text_ids` is an array because some matches (viz. "sentences" in the BHS) span multiple verses. We, therefore, need to capture all relevant verses in a result. The `matching_words` array contains arrays of matching words for each search term in order. It would be normal for these arrays to have only one element. The `word_ids` array contains every `word_id` that matches the parent text node (so that we can "warm" up results with matching words highlighted and words in the same node lowlighted). We cannot include a `verse_id` because versification is version dependent and `text_id` is a parallel (version-agnostic) field.
 
 The query result has the form:
 
@@ -198,12 +202,16 @@ The query result has the form:
     "offset": 0,
     "result_total": 1300,
     "results": [{
-        "text_id": 104582,
-        "verse_ids": [39002001],
+        "text_ids": [104582],
+        "matching_words": [
+            [3248597, 3248598], [3248598, 3248599]
+        ],
         "word_ids": [3248597, 3248598, 3248599, 3248600]
     }, {
-        "text_id": 104587,
-        "verse_ids": [39002003],
+        "text_ids": [104587],
+        "matching_words": [
+            [8293749], [8293751]
+        ],
         "word_ids": [8293749, 8293750, 8293751, 8293752, 8293753, 8293754]
     }, {
         "_comment": "Another 1298 times..."

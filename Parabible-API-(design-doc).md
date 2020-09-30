@@ -23,7 +23,7 @@ If there is no id set, the API will return an error (TODO: really?):
 
 ```json
 {
-    "error": "001",
+    "error": "UNSET_ID",
     "message": "Resource id not set. Expected `/word/:id`"
 }
 ```
@@ -64,7 +64,7 @@ If there is no `version` set, the API will return an error (TODO: really? this s
 
 ```json
 {
-    "error": "002",
+    "error": "UNSET_VERSIONS",
     "message": "Text versions not set for {id}. Expected `/text/:id?versions=v1,v2,v3`"
 }
 ```
@@ -111,25 +111,81 @@ Considering queries as resources is one of the most significant divergences from
 
 Here are the problems we're trying to solve:
 
- - Queries are not well captured by RESTful urls: one would expect them to be GET requests but they require so much detail that the parameter would be `?q=json_garbage`. JSON garbage is bad.
- - Queries are also not shareable as a result of the fact that we use POST to send them (we use POST to avoid the JSON garbage).
+ - Queries are not well captured by RESTful urls: one would expect them to be `GET` requests but they require so much detail that the parameter would be `?q=json_garbage`. JSON garbage is bad.
+ - Queries are also not shareable as a result of the fact that we use `POST` to send them (we use `POST` to avoid the JSON garbage in a `GET`).
 
-The idea to RESTify the queries is to use CRUD operations to read and create them. They would be deleted after a fixed period (e.g. 24 hours) in order to avoid running the risk of being spammed. I would consider lengthening that for a small subscription fee (perhaps - this may have commercial/non-commercial implications which has significance given the data).
+The idea to RESTify the queries is to use CRUD operations to read and create them. They would be deleted after a fixed period (e.g. 24 hours) in order to avoid running the risk of being spammed. I would consider lengthening that for a small subscription fee (perhaps - this may have commercial/non-commercial implications which has significance given licensing restrictions on the data so this would need to be investigated).
 
 ### `/query`
 
 For an unset id, see /word above...
 
-### `/query/new`
+### `/query/new` (`POST`)
 
-Creates a new query, expects a payload with the necessary parameters to run the query ... TODO:
+Creates a new query, expects a payload with the necessary parameters to run the query:
 
-| incomplete | incomplete |
+| key | value |
 | --- | --- |
-| | |
+| search_type | The type of search to run on the search_terms. |
+| search_terms | An array of `search_term` objects (see below). |
+| filter | Array of verse ranges that are allowed in results. This can be in the form of books: `["Genesis", "Exodus"]`. Or chapter/verse reference ranges: `["Genesis 1:1-2:3", "Exodus 25-40", "Lev 19:2"]`. These references will be parsed first to create a filter that will be passed into the query. TODO: figure out how to handle weird versification edge cases... |
+| \<params\> | Additional parameters expected depending on `search_type`. |
+
+#### `search_type`
+
+| search_type | meaning |
+| --- | --- |
+| collocation | This is the standard type of search that finds syntactical nodes where search terms are "collocated". The syntactical range is an expected parameter: `syntax_range` and may be `phrase`, `clause`, `sentence`, or `verse` (note that only verse is supported across translation versions). |
+| sequential† | Find the search terms in the precise sequence in which they appear in the array. |
+| within_range† | Find the search terms in a given range of words. Expects the parameter `within_range` and an integer. Note that implementation-wise the integer will probably need to be capped somehow (perhaps depending on how many terms there are. Actually I can't imagine this search being performant... |
+| significant_neighbors† | Using something like [MI weights](https://github.com/jcuenod/hebrewCollocations/blob/master/Collocation%20MI%20Analysis%20of%20the%20Hebrew%20Bible.ipynb) for analysis, find the most important collocated words. Might need to be sure that we have few enough terms or many enough results? |
+
+† search_types marked with a dagger are only ideas. The critical type of search that I want implemented is the collocation search.
+
+#### `search_term`
+
+| key | value |
+|---|---|
+| inverted | Boolean flag. If true, the presence of this term negates a match. |
+| attributes | Array of key/value pairs in the form `{ "key": "key1", "value", "value1" }, { "key": "key2", "value", "value2" }` |
+
+#### Sample Search
+
+```json
+{
+    "search_type": "collocation",
+    "syntax_range": "clause",
+    "search_terms": [{
+        "inverted": false,
+        "attributes": [
+            { "key": "lex_utf8", "value": "קדשׁ" },
+            { "key": "vt", "value": "hif" }
+        ]
+    }, {
+        "inverted": false,
+        "attributes": [
+            { "key": "lex_utf8", "value": "קדשׁ" },
+            { "key": "vt", "value": "hif" }
+        ]
+    }]
+}
+```
+
+#### Return Type
+
+The return is the new query (result) which is also returned if you query by id.
 
 ### `/query/:id`
 
+A query result in the form:
+
+```json
+{
+    "query_id": 1234,
+    "query": "__original query__"
+
+}
+```
 
 
 # \* Expansion Symbols

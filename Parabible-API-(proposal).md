@@ -1,6 +1,6 @@
 # Disclaimer
 
-This is a WIP. There is no code that necessarily correlates to this functionality at this point nor is the data wrangled into a format that would support these queries (yet). The purpose of this design doc is (1) to help solidify objectives so that the data wrangling has more clear goals in mind and (2) to help guide the implementation of new server code.
+This is a WIP. There is no code that necessarily correlates to this functionality at this point nor is the data wrangled into a format that would support these queries (yet). The purpose of this design doc is (1) to help solidify objectives so that the data wrangling has more clear goals in mind, (2) to help guide the implementation of new server code, and (3) to step towards having documentation (which <https://parabible.com> woefully lacks right now).
 
 # Resources
 
@@ -10,7 +10,7 @@ The idea is to follow RESTful principles so that the API is sensible and easy to
 | --- | --- |
 | `word` | The data that drives <https://parabible.com> is morphologically tagged Greek and Hebrew words. |
 | `text` | Text is versioned and aligned to parallels. Where it contains strings of words, it includes word IDs. It should be treated as sanitized HTML (even text without word IDs can have italics etc.). It will not include verse numbers. It may include **Expansion Symbols\***. |
-| `verse` | Because nodes use arbitrary integer IDs (and are collections of word IDs), verses are familiar units that have more meaningful names. |
+| `verse` | Because nodes use arbitrary integer IDs (and are collections of word IDs), the verse endpoint provides an interface to more familiar units that have more meaningful names. |
 | `query` | Search queries are sufficiently complex that we need to consider them a type of resource. |
 
 Obviously, apart from `Read`, the usual CRUD operations don't make sense with most of these resources because they're static. So we'll move quickly over the first three and spend a bit more time on queries.
@@ -234,4 +234,4 @@ Expansion symbols may be numbered footnotes or they may be other symbols (asteri
 
 TODO: Think about the properties here. I like `type` because it could indicate how to handle it in the client (note|popup) but it might be unnecessary. I like `word_ids` because it allows me to associate a text-critical note with a series of actual words in the text (but maybe it should be something else that is more dom-id related so that I'm not dependent on these having word ids [like in the NET]). `id` is necessary so that we can look up the content on the backend. I like html-ifying it so that we can optionally hide them. But we need another endpoint to look up the content for these... `/note/:id`?
 
-TODO: "Expansion Symbol" is a dumb name. It could be a footnote in the ESV. It could be a text-critical symbol in the SBLGNT. It could be an extensive note from the NET. (expansion|information|extra-content|more|note)-(symbol|indicator|marker)...
+TODO: "Expansion Symbol" is a dumb name. It could be a footnote in the ESV. It could be a text-critical symbol in the SBLGNT. It could be an extensive comment from the NET. (expansion|information|extra-content|more|note)-(symbol|indicator|marker)...
